@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Valentine ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(135deg, #ff4d6d, #ff8fa3);
+    overflow:hidden;
+    text-align:center;
+    color:white;
+}
+
+.container{
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    animation: fadeIn 2s ease;
+}
+
+h1{
+    font-size:40px;
+    margin-bottom:15px;
+}
+
+p{
+    font-size:18px;
+    margin-bottom:20px;
+}
+
+button{
+    padding:10px 20px;
+    border:none;
+    border-radius:30px;
+    font-size:16px;
+    cursor:pointer;
+    background:white;
+    color:#ff4d6d;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+    background:#ffe5ec;
+}
+
+.footer{
+    margin-top:30px;
+    font-size:18px;
+    opacity:0;
+    transition:1s;
+}
+
+/* Animasi */
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* Hati jatuh */
+.heart{
+    position:absolute;
+    top:-10px;
+    font-size:20px;
+    animation: fall linear forwards;
+}
+
+@keyframes fall{
+    to{
+        transform: translateY(100vh);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Happy Valentine ❤️</h1>
+    <p>Hari ini spesial, karena ada kamu yang selalu buat hidup lebih indah ✨</p>
+    <button onclick="showMessage()">Klik Untuk Pesan Rahasia 💌</button>
+    <div class="footer" id="footerText">
+        Pendo deng Ngn😊🖕
+    </div>
+</div>
+
+<script>
+function showMessage(){
+    document.getElementById("footerText").style.opacity = "1";
+}
+
+/* Efek hati jatuh */
+setInterval(()=>{
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },6000);
+},300);
+</script>
+
+</body>
+</html>
